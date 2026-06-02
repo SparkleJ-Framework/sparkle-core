@@ -1,7 +1,8 @@
-vec2 applyPixelation(vec2 uv, float strength) {
-    if (strength <= 0.0) return uv;
-    ivec2 size = textureSize(u_Texture, 0);
-    vec2 invRes = 1.0 / vec2(size);
-    vec2 cell = floor(uv / invRes / (strength + 1.0));
-    return cell * invRes * (strength + 1.0) + invRes * 0.5;
+vec2 applyPixelation(vec2 uv, float strength, sampler2D tex) {
+    float normalized = abs(strength) / 10.0;
+    if (normalized <= 0.0) return uv;
+    const vec2 center = vec2(0.5, 0.5);
+
+    vec2 pixelTexelSize = vec2(textureSize(tex, 0)) / normalized;
+    return (floor(uv * pixelTexelSize) + center) / pixelTexelSize;
 }

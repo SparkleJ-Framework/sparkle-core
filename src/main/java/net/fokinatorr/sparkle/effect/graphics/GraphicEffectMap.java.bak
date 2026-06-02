@@ -1,0 +1,466 @@
+package ru.fokinatorr.sparkle.effect.graphics;
+
+import it.unimi.dsi.fastutil.doubles.AbstractDoubleCollection;
+import it.unimi.dsi.fastutil.doubles.AbstractDoubleIterator;
+import it.unimi.dsi.fastutil.doubles.DoubleCollection;
+import it.unimi.dsi.fastutil.doubles.DoubleIterator;
+import it.unimi.dsi.fastutil.objects.*;
+import lombok.Data;
+import atomic.concurrent.util.net.fokinatorr.sparkle.AtomicDoubleArray;
+
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.Objects;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import static java.lang.reflect.Array.newInstance;
+
+/**
+ * An object mapping graphic effects to their values.
+ * <p>Null keys are not supported.
+ * The map contains all the possible keys, so removing a key effectively sets the associated value to {@code 0.0}.
+ */
+public class GraphicEffectMap extends AbstractObject2DoubleMap<GraphicEffect> {
+
+    /**
+     * The values array. Similarly to {@link java.util.EnumMap}, maps enum ordinal to value.
+     */
+    private final AtomicDoubleArray values = new AtomicDoubleArray(GRAPHIC_EFFECTS.length);
+    /**
+     * All the graphic effect values, cached for performance.
+     */
+    private static final GraphicEffect[] GRAPHIC_EFFECTS = GraphicEffect.values();
+
+    /**
+     * Creates a new empty {@code GraphicEffectMap}.
+     */
+    public GraphicEffectMap() {
+        defRetValue = 0.0;
+        clear();
+    }
+
+    /**
+     * Creates a new {@code GraphicEffectMap} with the given map's contents.
+     */
+    public GraphicEffectMap(Map<? extends GraphicEffect, ? extends Double> m) {
+        this();
+        putAll(m);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @return {@inheritDoc}
+     */
+    @Override
+    public int size() {
+        return values.length();
+    }
+
+    /**
+     * A graphic effect map is never empty.
+     *
+     * @return {@code false}
+     */
+    @Override
+    public boolean isEmpty() {
+        return false;
+    }
+
+    /**
+     * Associates the given graphic effect with the given value.
+     *
+     * @param key   the graphic effect (must not be {@code null})
+     * @param value the new value
+     * @return the old value of the effect
+     * @throws NullPointerException if the key is {@code null}
+     */
+    @Override
+    public double put(GraphicEffect key, double value) {
+        Objects.requireNonNull(key, "graphic effect");
+        return values.getAndSet(key.ordinal(), key.normalize(value));
+    }
+
+    /**
+     * Increments the given graphic effect's value by the given delta.
+     * @param key the graphic effect
+     * @param delta the delta
+     * @return the old effect value
+     */
+    public double increment(GraphicEffect key, double delta) {
+        Objects.requireNonNull(key, "graphic effect");
+        return values.getAndUpdate(key.ordinal(), oldVal -> key.normalize(oldVal + delta));
+    }
+
+    /**
+     * Decrements the given graphic effect's value by the given delta.
+     * @param key the graphic effect
+     * @param delta the delta
+     * @return the old effect value
+     */
+    public double decrement(GraphicEffect key, double delta) {
+        Objects.requireNonNull(key, "graphic effect");
+        return values.getAndUpdate(key.ordinal(), oldVal -> key.normalize(oldVal - delta));
+    }
+
+    /**
+     * Returns the value of the given graphic effect.
+     *
+     * @param key the key
+     * @return {@inheritDoc}
+     */
+    @Override
+    public double getDouble(Object key) {
+        return key instanceof GraphicEffect graphicEffect ? values.get(graphicEffect.ordinal()) : defRetValue;
+    }
+
+    /**
+     * Sets the value of the given graphic effect to {@code 0.0}.
+     *
+     * @param key the graphic effect
+     * @return {@inheritDoc}
+     */
+    @Override
+    public double removeDouble(Object key) {
+        return key instanceof GraphicEffect graphicEffect
+                ? values.getAndSet(graphicEffect.ordinal(), 0.0)
+                : defRetValue;
+    }
+
+    /**
+     * Effectively sets all effect values to {@code 0.0}.
+     */
+    @Override
+    public void clear() {
+        for (int i = 0; i < values.length(); i++) {
+            values.set(i, defRetValue);
+        }
+    }
+
+    /**
+     * All keys of type {@link GraphicEffect} are present in the map.
+     *
+     * @param k {@inheritDoc}
+     * @return {@code true} if the given value is not {@code null} and is an instance of {@link GraphicEffect}.
+     */
+    @Override
+    public boolean containsKey(Object k) {
+        return k instanceof GraphicEffect;
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @param v the value
+     */
+    @Override
+    public boolean containsValue(double v) {
+        final AtomicBoolean result = new AtomicBoolean(false);
+        values.forEach(value -> {
+            if (value == v) {
+                result.set(true);
+            }
+        });
+        return result.get();
+    }
+
+    // keySet
+
+    private transient ObjectSet<GraphicEffect> keySet;
+
+    @Override
+    public ObjectSet<GraphicEffect> keySet() {
+        var ks = keySet;
+        return ks == null ? (keySet = new KeySet()) : ks;
+    }
+
+    private class KeySet extends AbstractObjectSet<GraphicEffect> {
+        // Generally, something similar to set from values array but with "remove" options
+
+        private class KeyItr extends AbstractObjectIterator<GraphicEffect> {
+            // Iterator over an array with "removing" capability
+            int cursor = 0;
+
+            @Override
+            public boolean hasNext() {
+                return cursor < GRAPHIC_EFFECTS.length;
+            }
+
+            @Override
+            public GraphicEffect next() {
+                if (cursor >= GRAPHIC_EFFECTS.length) {
+                    throw new NoSuchElementException();
+                }
+                return GRAPHIC_EFFECTS[cursor++];
+            }
+
+            @Override
+            public void remove() {
+                int cursor = this.cursor;
+                if (cursor == 0) {
+                    throw new IllegalStateException("next() has not been yet called");
+                }
+                values.set(cursor - 1, defRetValue);
+            }
+        }
+
+        @Override
+        public ObjectIterator<GraphicEffect> iterator() {
+            return new KeyItr();
+        }
+
+        @Override
+        public int size() {
+            return GraphicEffectMap.this.size();
+        }
+
+        @Override
+        public void clear() {
+            GraphicEffectMap.this.clear();
+        }
+
+        @Override
+        public GraphicEffect[] toArray() {
+            return GRAPHIC_EFFECTS.clone();
+        }
+
+        @Override
+        public <T> T[] toArray(T[] a) {
+            int size = size();
+            if (a.length < size)
+                //noinspection unchecked
+                a = (T[]) newInstance(a.getClass().componentType(), size);
+            if (a.length > size)
+                a[size] = null;
+            //noinspection ReassignedVariable
+            System.arraycopy(GRAPHIC_EFFECTS, 0, a, 0, GRAPHIC_EFFECTS.length);
+            return a;
+        }
+
+        @Override
+        public boolean contains(Object o) {
+            return containsKey(o);
+        }
+
+        @Override
+        public boolean remove(Object o) {
+            boolean result = containsKey(o);
+            GraphicEffectMap.this.removeDouble(o);
+            return result;
+        }
+    }
+
+    // values
+
+    private transient DoubleCollection valuesCollection;
+
+    @Override
+    public DoubleCollection values() {
+        var vals = valuesCollection;
+        return vals == null ? (valuesCollection = new Values()) : vals;
+    }
+
+    private class Values extends AbstractDoubleCollection {
+
+        @Override
+        public DoubleIterator iterator() {
+            return new ValueItr();
+        }
+
+        private class ValueItr extends AbstractDoubleIterator {
+            int cursor;
+
+            @Override
+            public boolean hasNext() {
+                return cursor < values.length();
+            }
+
+            @Override
+            public double nextDouble() {
+                if (cursor >= values.length()) {
+                    throw new NoSuchElementException();
+                }
+                return values.get(cursor++);
+            }
+
+            @Override
+            public void remove() {
+                int cursor = this.cursor;
+                if (cursor == 0) {
+                    throw new IllegalStateException("next() has not been yet called");
+                }
+                values.set(cursor - 1, defRetValue);
+            }
+        }
+
+        @Override
+        public int size() {
+            return GraphicEffectMap.this.size();
+        }
+
+        @Override
+        public void clear() {
+            GraphicEffectMap.this.clear();
+        }
+
+        @Override
+        public double[] toDoubleArray() {
+            double[] result = new double[values.length()];
+            for (int i = 0; i < result.length; i++) {
+                result[i] = values.get(i);
+            }
+            return result;
+        }
+
+        @Override
+        public boolean contains(double k) {
+            return containsValue(k);
+        }
+    }
+
+    // entrySet
+
+    private transient ObjectSet<Object2DoubleMap.Entry<GraphicEffect>> entrySet;
+
+    @Override
+    public ObjectSet<Object2DoubleMap.Entry<GraphicEffect>> object2DoubleEntrySet() {
+        var es = entrySet;
+        return es == null ? (entrySet = new EntrySet()) : es;
+    }
+
+    private class EntrySet extends AbstractObjectSet<Object2DoubleMap.Entry<GraphicEffect>> {
+
+        final Entry[] entries = new Entry[values.length()];
+
+        EntrySet() {
+            for (int i = 0; i < entries.length; i++) {
+                entries[i] = new Entry(i);
+            }
+        }
+
+        @Override
+        public ObjectIterator<Object2DoubleMap.Entry<GraphicEffect>> iterator() {
+            return new EntryItr();
+        }
+
+        class EntryItr extends AbstractObjectIterator<Object2DoubleMap.Entry<GraphicEffect>> {
+            int cursor = 0;
+
+            @Override
+            public boolean hasNext() {
+                return cursor < entries.length;
+            }
+
+            @Override
+            public Object2DoubleMap.Entry<GraphicEffect> next() {
+                if (cursor >= entries.length) {
+                    throw new NoSuchElementException();
+                }
+                return entries[cursor++];
+            }
+
+            @Override
+            public void remove() {
+                int cursor = this.cursor;
+                if (cursor == 0) {
+                    throw new IllegalStateException("next() has not been yet called");
+                }
+                values.set(cursor - 1, defRetValue);
+            }
+        }
+
+        @Override
+        public int size() {
+            return GraphicEffectMap.this.size();
+        }
+
+        @Override
+        public void clear() {
+            GraphicEffectMap.this.clear();
+        }
+
+        @Override
+        public Entry[] toArray() {
+            return entries.clone();
+        }
+
+        @Override
+        public <T> T[] toArray(T[] a) {
+            int size = size();
+            if (a.length < size)
+                //noinspection unchecked
+                a = (T[]) newInstance(a.getClass().componentType(), size);
+            if (a.length > size)
+                a[size] = null;
+            //noinspection ReassignedVariable
+            System.arraycopy(entries, 0, a, 0, entries.length);
+            return a;
+        }
+
+        @Override
+        public boolean contains(Object o) {
+            return o instanceof Object2DoubleMap.Entry<?> entry
+                    && entry.getKey() instanceof GraphicEffect graphicEffect
+                    && GraphicEffectMap.this.getDouble(graphicEffect) == entry.getDoubleValue();
+        }
+
+        @Override
+        public boolean remove(Object o) {
+            if (o != null) {
+                for (Entry entry : entries) {
+                    if (entry.equals(o)) {
+                        entry.setValue(defRetValue);
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+    }
+
+
+    @Data
+    private class Entry implements Object2DoubleMap.Entry<GraphicEffect> {
+        final int index;
+
+        @Override
+        public GraphicEffect getKey() {
+            return GRAPHIC_EFFECTS[index];
+        }
+
+        @Override
+        public double getDoubleValue() {
+            return values.get(index);
+        }
+
+        @Override
+        public double setValue(double value) {
+            return GraphicEffectMap.this.put(GRAPHIC_EFFECTS[index], value);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (o instanceof Object2DoubleMap.Entry<?> object2DoubleEntry) {
+                if (o instanceof Entry entry) {
+                    return entry.index == this.index
+                            && entry.getDoubleValue() == this.getDoubleValue();
+                }
+                return object2DoubleEntry.getKey() instanceof GraphicEffect graphicEffect
+                        && graphicEffect.ordinal() == index
+                        && object2DoubleEntry.getDoubleValue() == this.getDoubleValue();
+            }
+            return false;
+        }
+    }
+
+    /**
+     * Throws {@link UnsupportedOperationException}.
+     *
+     * @param rv ignored
+     * @throws UnsupportedOperationException always
+     */
+    @Override
+    public void defaultReturnValue(double rv) {
+        throw new UnsupportedOperationException("defaultReturnValue() is not supported for GraphicEffectMap. This map always contains all GraphicEffect keys with a default value of 0.0.");
+    }
+}
