@@ -16,7 +16,7 @@ import java.nio.file.Path;
  *   <li>Dynamic/procedural textures</li>
  * </ul>
  *
- * <h3>Resource Management</h3>
+ * <h2>Resource Management</h2>
  * Images are <b>lazy</b>: they do not load their data until {@link #prepare()} is called.
  * This allows efficient handling of large or rarely used assets.
  * <p>
@@ -27,7 +27,7 @@ import java.nio.file.Path;
  * Some images, however, may hold native non-GPU memory, so they have to be unloaded manually
  * once no longer used.
  *
- * <h3>Lifecycle</h3>
+ * <h2>Lifecycle</h2>
  * It's best to load images through {@link GraphicsManager}'s methods for automatic resource management. If there's a need to do
  * it manually, though, here's how:
  * <ol>
@@ -37,7 +37,7 @@ import java.nio.file.Path;
  *   <li>Call {@link #unload()} when no longer needed</li>
  * </ol>
  *
- * <h3>Thread Safety</h3>
+ * <h2>Thread Safety</h2>
  * Implementations must be safe to pass between threads, but are not required to support
  * concurrent drawing from multiple canvases unless explicitly documented.
  *
@@ -99,7 +99,7 @@ public sealed interface Image permits RasterImage, VectorImage {
 
     /**
      * {@return the intrinsic width of this image}
-     * <a id="intrinsic_size"><h2>Intrinsic Size</h2></a>
+     * <a id="intrinsic_size"><h4>Intrinsic Size</h4></a>
      * Intrinsic size refers to the source's original dimensions. The actual dimensions are able to change depending
      * on scaling and resolution. Examples:
      * <ul>

@@ -17,7 +17,7 @@ import java.util.Optional;
  *   <li>Detect overlap with another hitbox ({@link #intersects(Hitbox2D)})</li>
  * </ul>
  *
- * <h3>Design Notes</h3>
+ * <h2>Design Notes</h2>
  * <ul>
  *   <li>Hitboxes may be infinite (e.g. {@link Hitbox2D#always()}) — always check {@link #isFinite()} when needed</li>
  *   <li>Bounds may not exist (e.g. infinite or complex shapes) — {@link #getBounds()} returns {@code Optional}</li>

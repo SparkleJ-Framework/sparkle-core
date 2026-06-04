@@ -1,6 +1,6 @@
 /**
- * The core module of Project Sparkle, where base API and implementation resides.
- * <p>This module is always required to use the Sparkle framework. You can optionally connect other Sparkle modules
+ * The core module of Sparkle, where base API and implementation resides.
+ * <p>This module is always required to use SparkleJ Framework. You can optionally connect other Sparkle modules
  * for additional functionality.
  */
 module net.fokinatorr.sparkle.core {

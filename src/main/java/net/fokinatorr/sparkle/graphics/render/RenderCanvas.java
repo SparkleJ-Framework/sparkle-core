@@ -68,8 +68,8 @@ import java.util.Objects;
  *   <li>{@link BlendMode#RGB_MULTIPLY}: Multiplies RGB components, adds alpha (layered multiplicative)</li>
  * </ul>
  *
- * <h4>See {@link ARGB} for utility methods to work with ARGB colors, an explanation of layered/true blending types,
- * and more info about ARGB format.</h4>
+ * <b>See {@link ARGB} for utility methods to work with ARGB colors, an explanation of layered/true blending types,
+ * and more info about ARGB format.</b>
  * 
  * <h2>Resource Management</h2>
  * The render canvas may hold native resources that should be released by calling {@link #close()}.

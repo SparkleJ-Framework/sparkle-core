@@ -12,7 +12,7 @@ import java.lang.reflect.Type;
  * Type type = typeRef.getType(); // In this example, returns String.class
  * // do something with the type...
  * }
- * @implSpec <i>The class only works when creating a direct subclass.</i> Otherwise, the constructor may throw
+ * @implNote <i>The class only works when creating a direct subclass.</i> Otherwise, the constructor may throw
  * a {@link ClassCastException}.
  * @param <T> the type to reify
  */

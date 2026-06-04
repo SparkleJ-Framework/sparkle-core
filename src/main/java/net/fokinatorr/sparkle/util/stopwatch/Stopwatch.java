@@ -89,7 +89,7 @@ public interface Stopwatch extends Runnable {
     /**
      * Determines whether this stopwatch was started.
      * @return whether this stopwatch was started
-     * @implSpec This method returns true if
+     * @implNote This method returns true if
      * <pre>{@code getState() == State.RUNNING || getState() == State.PAUSED}</pre>
      * @see State#RUNNING
      * @see State#PAUSED

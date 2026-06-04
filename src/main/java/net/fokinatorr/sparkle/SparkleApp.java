@@ -68,7 +68,7 @@ public abstract class SparkleApp {
      * Called once during startup on the same thread that called
      * one of the {@code launch} methods, before creating audio/graphics loops.
      * Override to configure beans, load assets, register event listeners, etc.
-     * (Use {@link #getContext()} to access the app context.)
+     * (Use {@code getContext()} to access the app context.)
      *
      * @throws Exception on error
      */

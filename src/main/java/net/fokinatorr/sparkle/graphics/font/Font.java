@@ -9,7 +9,7 @@ import java.util.Objects;
 
 /**
  * Represents a font and its properties.
- * <p>This class has a builder, see {@link FontBuilder} and {@link #builder()}.
+ * <p>This class has a builder, see {@link FontBuilder} and {@code Font.builder()}.
  * <p>Only standard fonts are supported by default; use {@link FontProvider} to associate custom
  * font families to font files on disk or other locations.
  * <p><i>Note for Scratchers: Default fonts are the ones used in Scratch! The fonts for Chinese, Japanese and Korean

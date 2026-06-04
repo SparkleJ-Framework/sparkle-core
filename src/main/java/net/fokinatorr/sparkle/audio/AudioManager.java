@@ -100,8 +100,8 @@ public interface AudioManager extends NonThrowingAutoCloseable {
      * <p>A sound must be loaded at the given path using {@link #loadSound(Path)} before calling this method. (For sprite/stage assets,
      * this is done automatically.)
      * <p><i>Note for Scratchers: "Static" sound instances are similar to how all sounds work in Scratch.
-     * The sound is fully loaded into memory, so it starts playing instantly and can be played multiple times efficiently.
-     * <p>To play a sound just like it's done in Scratch (from a sprite's assets, one-shot), it's better
+     * The sound is fully loaded into memory, so it starts playing instantly and can be played multiple times efficiently.</i>
+     * <p><i>To play a sound just like it's done in Scratch (from a sprite's assets, one-shot), it's better
      * to use the {@code startSound(...)} methods of {@link Sprite}. They handle the sound instance's lifecycle automatically.</i>
      *
      * @param filePath the path to the (already loaded!) sound file

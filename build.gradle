@@ -5,6 +5,7 @@ plugins {
     id 'java'
     id 'maven-publish'
     id 'signing'
+    id 'io.github.gradle-nexus.publish-plugin' version '2.0.0'
 }
 
 group = 'net.fokinatorr.sparkle'
@@ -102,6 +103,13 @@ compileJava {
     ])
 }
 
+javadoc.options {
+    modulePath sourceSets.main.compileClasspath.files.asList()
+    if (it instanceof CoreJavadocOptions) {
+        (it as CoreJavadocOptions).addStringOption('tag', 'implNote:a:"Implementation Note:"')
+    }
+}
+
 processResources {
     doLast {
         copy {
@@ -176,6 +184,12 @@ tasks.register('jarSources', Jar) {
     from sourceSets.main.java.asFileTree
 }
 
+tasks.register('jarJavadoc', Jar) {
+    dependsOn javadoc
+    archiveClassifier = 'javadoc'
+    from javadoc.destinationDir
+}
+
 lwjglNativesAll.each { entry ->
     def sourceSetName = entry.value.v1
     def sourceSetNameUpper = sourceSetName.substring(0, 1).toUpperCase(Locale.ENGLISH) + sourceSetName.substring(1)
@@ -210,22 +224,12 @@ tasks.register('jarNativesAll') {
 }
 
 assemble {
-    dependsOn jar, jarSources, jarNativesAll
+    dependsOn jar, jarSources, jarJavadoc, jarNativesAll
 }
 
 def project = project  // prevent 'cannot resolve' warnings
 
 publishing {
-    repositories {
-        maven {
-            name = 'Central'
-            url = 'https://s01.oss.sonatype.org/service/local/staging/deploy/maven2'
-            credentials {
-                username = project.findProperty('ossrh.username') ?: System.getenv('OSSRH_USERNAME')
-                password = project.findProperty('ossrh.password') ?: System.getenv('OSSRH_PASSWORD')
-            }
-        }
-    }
     publications {
         register('maven', MavenPublication) {
             // publish once
@@ -256,6 +260,9 @@ publishing {
             artifact(jarSources) {
                 classifier = 'sources'
             }
+            artifact(jarJavadoc) {
+                classifier = 'javadoc'
+            }
             lwjglNativesAll.each { entry ->
                 def sourceSetName = entry.value.v1
                 def sourceSetNameUpper = sourceSetName.substring(0, 1).toUpperCase(Locale.ENGLISH) + sourceSetName.substring(1)
@@ -267,15 +274,27 @@ publishing {
     }
 }
 
-def key = project.findProperty('signingKey').toString() ?: System.getenv('SIGNING_KEY')
-def password = project.findProperty('signingPassword').toString() ?: System.getenv('SIGNING_PASSWORD')
-if (key != "null" && password != "null") {
+nexusPublishing {
+    repositories {
+        sonatype {
+            nexusUrl = uri('https://ossrh-staging-api.central.sonatype.com/service/local/')
+            snapshotRepositoryUrl = uri("https://ossrh-staging-api.central.sonatype.com/content/repositories/snapshots/")
+            it.username = project.findProperty('ossrh.username') ?: System.getenv('OSSRH_USERNAME')
+            it.password = project.findProperty('ossrh.password') ?: System.getenv('OSSRH_PASSWORD')
+        }
+    }
+}
+
+String key = project.findProperty('signKey') ?: System.getenv('SIGN_KEY')
+String password = project.findProperty('signKeyPass') ?: System.getenv('SIGN_KEY_PASS')
+if (key && password) {
     signing {
         useInMemoryPgpKeys(key, password)
         sign publishing.publications
     }
+    logger.log(LogLevel.INFO, 'Signing enabled')
 } else {
-    logger.log(LogLevel.WARN, 'Signing disabled: no key or password specified')
+    logger.log(LogLevel.WARN, 'Signing disabled: no key or passphrase specified')
 }
 
 static String findLWJGLNatives() {

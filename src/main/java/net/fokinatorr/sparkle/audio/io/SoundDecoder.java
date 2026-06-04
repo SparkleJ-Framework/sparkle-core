@@ -62,7 +62,7 @@ public interface SoundDecoder {
      * @return a new parsed sound
      * @throws IOException if an I/O or parse error occurs
      * @throws NullPointerException if input stream is {@code null}
-     * @implSpec The default implementation reads all remaining bytes of the
+     * @implNote The default implementation reads all remaining bytes of the
      * input stream into an off-heap buffer, parses them and then frees the buffer.
      */
     default ParsedSound parseStream(InputStream in) throws IOException {

@@ -81,7 +81,7 @@ public sealed interface RenderingSurface extends NonThrowingAutoCloseable
      * Checks whether this surface is translucent (only the rendered content is visible).
      * This is, in general, determined at creation time and may not change later.
      * @return whether this surface is translucent
-     * @implSpec The default implementation returns {@code false}.
+     * @implNote The default implementation returns {@code false}.
      */
     default boolean isTranslucent() {
         return false;

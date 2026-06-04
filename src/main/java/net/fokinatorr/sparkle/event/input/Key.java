@@ -11,6 +11,7 @@ import lombok.experimental.FieldDefaults;
  * <p>Note that there are different names and/or typical behaviour for several modifier keys and the
  * {@link #MENU Menu} key, as listed below:
  * <table style="width: 100%; table-layout: fixed;">
+ *     <caption><b>Modifier Keys' Typical Behaviour and Name on Various Platforms</b></caption>
  *     <tr>
  *         <td style="width: 13%"><b>Key named as it is in this class</b></td>
  *         <td style="width: 20%"><b>Windows</b></td>

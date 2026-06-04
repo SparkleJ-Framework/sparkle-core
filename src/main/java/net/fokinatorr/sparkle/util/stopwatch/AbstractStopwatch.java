@@ -20,7 +20,7 @@ public abstract class AbstractStopwatch implements Stopwatch {
     /**
      * {@inheritDoc}
      * @throws IllegalStopwatchStateException {@inheritDoc}
-     * @implSpec This is just a base implementation. Always override this method and call superclass method.
+     * @implNote This is just a base implementation. Always override this method and call superclass method.
      */
     @Override
     public void start() {
@@ -32,7 +32,7 @@ public abstract class AbstractStopwatch implements Stopwatch {
     /**
      * {@inheritDoc}
      * @throws IllegalStopwatchStateException {@inheritDoc}
-     * @implSpec This is just a base implementation. Always override this method and call superclass method.
+     * @implNote This is just a base implementation. Always override this method and call superclass method.
      */
     @Override
     public void pause() {
@@ -44,7 +44,7 @@ public abstract class AbstractStopwatch implements Stopwatch {
     /**
      * {@inheritDoc}
      * @throws IllegalStopwatchStateException {@inheritDoc}
-     * @implSpec This is just a base implementation. Always override this method and call superclass method.
+     * @implNote This is just a base implementation. Always override this method and call superclass method.
      */
     @Override
     public void stop() {
@@ -67,7 +67,7 @@ public abstract class AbstractStopwatch implements Stopwatch {
     /**
      * Returns a string representation of this {@code Stopwatch}.
      * @return a string representation of this {@code Stopwatch}.
-     * @implSpec By default, this method returns:
+     * @implNote By default, this method returns:
      * <pre>{@code getState() + " " + String.format("%02d:%02d:%02d.%03d", timeElapsed() / 3600000, timeElapsed() / 60000 % 60, timeElapsed() / 1000 % 3600, timeElapsed() % 1000)}</pre>
      */
     public String toString() {

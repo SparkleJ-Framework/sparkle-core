@@ -25,7 +25,7 @@ import net.fokinatorr.sparkle.stage.sprite.Sprite;
  *   <li>Configured in a consistent, testable way</li>
  *   <li>Integrated safely into the rendering lifecycle</li>
  * </ul>
- * <h3>Example usage</h3>
+ * <h2>Example usage</h2>
  * <pre>{@code
  * public class MyGameStage implements StageCreator {
  *

@@ -84,7 +84,7 @@ public interface GraphicsManager extends NonThrowingAutoCloseable {
      * If an image is already loaded at the given path, it is closed, removed and replaced with a new one.
      * The sprite/stage assets are loaded automatically, so there's usually no need to call this method manually.
      * @param path the file path
-     * @param autoLoad whether to preload the image to all existing & future rendering contexts
+     * @param autoLoad whether to preload the image to all existing &amp; future rendering contexts
      * @return the image
      * @throws IllegalStateException if graphics manager is closed
      */
@@ -123,7 +123,7 @@ public interface GraphicsManager extends NonThrowingAutoCloseable {
     /**
      * Schedules the given task to run in the graphics loop.
      * <p>This is required for calling most {@link RenderingSurface} methods, since they can only change properties
-     * & render within a single thread.
+     * &amp; render within a single thread.
      * @param run the action
      * @throws NullPointerException if {@code run == null}
      * @throws IllegalStateException if the work queue cannot accept more tasks (optional)

@@ -8,7 +8,7 @@ import java.lang.reflect.InaccessibleObjectException;
 
 /**
  * Annotation used by {@link EventDispatcher#register(Object)} that indicates the annotated method should be registered as a listener in the event dispatcher.
- * <p><h3>Valid Method Signature</h3>
+ * <h2>Valid Method Signature</h2>
  * <ul>
  *     <li>
  *         The method should only accept a single argument of type {@link Event} or subinterface/implementing class,
@@ -18,7 +18,6 @@ import java.lang.reflect.InaccessibleObjectException;
  *         The return value is ignored and can be of any type.
  *     </li>
  * </ul>
- * </p>
  * <p><i>Note: If you use named modules and a class containing a method annotated with this annotation is not
  * exported outside the module, or the method and/or class are not public, you should export/open the
  * containing package (respectively) to module {@code ru.fokinatorr.sparkle.core}, otherwise an {@link InaccessibleObjectException}

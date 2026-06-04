@@ -25,7 +25,7 @@ public class ShaderLoader {
 
     /**
      * Loads a GLSL file at the given location.
-     * @param loc the location of the shader file in <tt>/resources/shaders</tt>
+     * @param loc the location of the shader file in {@code /resources/shaders}
      * @return the shader's code
      * @throws RuntimeException if loading fails
      */

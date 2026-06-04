@@ -23,7 +23,7 @@ public interface FontProvider {
     Path getTTF(String family, FontWeight weight, FontPosture posture);
 
     /**
-     * Returns a {@code FontProvider} that loads default fonts from this framework's <tt>/assets/fonts</tt>
+     * Returns a {@code FontProvider} that loads default fonts from this framework's {@code /assets/fonts}
      * directory.
      * @return a new default font provider
      */

@@ -78,7 +78,7 @@ public class Mth {
      * <pre>
      *     B(t, n=3) = (1−t)³·p₀ + 3(1−t)²t·p₁ + 3(1−t)t²·p₂ + t³·p₃
      * </pre>
-     * @param t the <i>t</i> coefficient (0 <= t <= 1)
+     * @param t the <i>t</i> coefficient (0 &lt;= t &lt;= 1)
      * @param p0 start coordinate
      * @param p1 first control coordinate
      * @param p2 second control coordinate
@@ -105,7 +105,7 @@ public class Mth {
      * <pre>
      *     B(t, n=2) = (1-t)²·p₀ + 2(1-t)t·p₁ + t²·p₂
      * </pre>
-     * @param t the <i>t</i> coefficient (0 <= t <= 1)
+     * @param t the <i>t</i> coefficient (0 &lt;= t &lt;= 1)
      * @param p0 start coordinate
      * @param p1 control coordinate
      * @param p2 end coordinate
