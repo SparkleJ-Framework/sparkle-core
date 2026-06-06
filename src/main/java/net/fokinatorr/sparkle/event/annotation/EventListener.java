@@ -20,7 +20,7 @@ import java.lang.reflect.InaccessibleObjectException;
  * </ul>
  * <p><i>Note: If you use named modules and a class containing a method annotated with this annotation is not
  * exported outside the module, or the method and/or class are not public, you should export/open the
- * containing package (respectively) to module {@code ru.fokinatorr.sparkle.core}, otherwise an {@link InaccessibleObjectException}
+ * containing package (respectively) to module {@code net.fokinatorr.sparkle.core}, otherwise an {@link InaccessibleObjectException}
  * will likely be thrown by a dispatcher.</i>
  *
  * @see EventDispatcher#register(Object)

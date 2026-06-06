@@ -1,6 +1,19 @@
 Changelog
 ===
 
+## v0.1.1-beta
+
+Fixed some bugs, new API methods. No breaking changes.
+
+### New features
+
+- New method: `RenderingContext.getAvgFPS()` for querying average FPS.
+- New method: `GraphicsUtils.getBounds(RenderableID<?>, Stage)` for getting bounds of an object on a stage.
+
+### Bugfixes
+
+- Fixed a bug where the graphics thread would sometimes crash upon removing objects from a stage.
+
 ## v0.1-beta
 
 Initial release.

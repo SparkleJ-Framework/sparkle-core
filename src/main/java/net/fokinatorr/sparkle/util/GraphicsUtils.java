@@ -4,6 +4,8 @@ import lombok.experimental.UtilityClass;
 import net.fokinatorr.sparkle.event.input.MouseEvent;
 import net.fokinatorr.sparkle.graphics.image.Image;
 import net.fokinatorr.sparkle.graphics.render.RenderCanvas;
+import net.fokinatorr.sparkle.graphics.render.RenderingContext;
+import net.fokinatorr.sparkle.graphics.render.renderer.Renderable2D;
 import net.fokinatorr.sparkle.graphics.render.renderer.Renderer;
 import net.fokinatorr.sparkle.graphics.render.renderer.RendererRegistry;
 import net.fokinatorr.sparkle.internal.access.SharedSecrets;
@@ -111,5 +113,20 @@ public class GraphicsUtils {
             }
         }
         return null;
+    }
+
+    /**
+     * Returns the bounds of the given object on the given stage.
+     * <p>This method should be used instead of {@link Renderable2D#getBounds(RenderingContext)}, since it
+     * doesn't apply transforms.
+     * @param id the object's ID
+     * @param stage the stage
+     * @return the object's bounds on the stage
+     */
+    public Hitbox2D getBounds(RenderableID<?> id, Stage stage) {
+        Object obj = id.getFrom(stage);
+        RendererRegistry renderers = stage.getContext().get(RendererRegistry.class);
+        Renderer<Object> renderer = renderers.get(obj.getClass());
+        return renderer.getBounds(obj, stage.getRenderContext());
     }
 }

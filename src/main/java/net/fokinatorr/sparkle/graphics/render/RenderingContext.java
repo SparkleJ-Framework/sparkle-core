@@ -90,6 +90,15 @@ public interface RenderingContext extends NonThrowingAutoCloseable {
     }
 
     /**
+     * Returns the average FPS for all rendered frames.
+     * @return the average FPS
+     * @throws UnsupportedOperationException if querying FPS is not supported
+     */
+    default double getAvgFPS() {
+        throw new UnsupportedOperationException();
+    }
+
+    /**
      * {@inheritDoc}
      * <p><i>Note: contexts must not be closed manually; this is handled by the graphics manager.
      * Use {@link #setShouldClose()} instead to signal a close request.</i>

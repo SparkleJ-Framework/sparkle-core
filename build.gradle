@@ -9,7 +9,7 @@ plugins {
 }
 
 group = 'net.fokinatorr.sparkle'
-version = '0.1-beta'
+version = '0.1.1-beta-SNAPSHOT'
 description = """The core module of SPJF (code name Sparkle).
 
 Sparkle is a framework for creating graphical applications, with an API similar to the functionality MIT Scratch

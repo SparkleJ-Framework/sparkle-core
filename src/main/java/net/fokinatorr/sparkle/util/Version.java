@@ -14,6 +14,7 @@ import static lombok.AccessLevel.PRIVATE;
 @RequiredArgsConstructor
 @FieldDefaults(makeFinal = true, level = PRIVATE)
 public enum Version {
+    V0_1_1_BETA(0, 1, 1, "beta"),
     V0_1_BETA(0, 1, 0, "beta");
 
     // NOTE: Prepend new versions to the top!
